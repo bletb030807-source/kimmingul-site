@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artist Introduction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f7;
+      color: #111;
+      line-height: 1.6;
+    }
+    header {
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e3e3e3;
+    }
+    header h2 { font-weight: 700; letter-spacing: -0.5px; }
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    .hero {
+      padding: 140px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #111, #3a3a3a);
+      color: #fff;
+    }
+    .hero h1 { font-size: 60px; font-weight: 700; margin-bottom: 10px; }
+    .hero p { opacity: 0.8; font-size: 20px; }
+
+    .section {
+      padding: 100px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .about-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-size: 18px;
+    }
+
+    ul li { margin-bottom: 12px; font-size: 18px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* Animation helpers */
+    .fade-up { opacity:0; transform:translateY(24px); animation: fadeUp 0.9s ease-out forwards; }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    .fade-in { opacity:0; animation: fadeIn 1s ease-out forwards; }
+    @keyframes fadeIn { to { opacity:1; } }
+
+    /* Card UI */
+    .card {
+      background:#fff;
+      padding:28px;
+      border-radius:18px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      transition: transform 280ms cubic-bezier(.2,.9,.3,1), box-shadow 280ms ease, filter 280ms ease;
+      will-change: transform;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow:0 18px 42px rgba(15,15,15,0.18);
+      filter: saturate(1.03);
+    }
+
+    /* Download button */
+    .download-btn{
+      padding:12px 20px;
+      background:#111;
+      color:#fff;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      width:max-content;
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    }
+    .download-btn:hover{ transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.12); opacity:0.98; }
+    .download-btn .icon { font-size:18px; display:inline-block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <!-- SVG Logo -->
+    <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="KM logo">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#ff6a88" />
+          <stop offset="60%" stop-color="#ff2d55" />
+          <stop offset="100%" stop-color="#7a00ff" />
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill="url(#g1)" filter="url(#glow)" />
+      <path d="M30 68 L30 36 L44 36 L58 56 L58 36 L72 36 L72 68 L58 68 L58 48 L44 68 Z" fill="#fff" opacity="0.96"/>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+    </svg>
+    <h2>김민걸</h2>
+  </div>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#disc">DISCOGRAPHY</a>
+    <a href="#gallery">GALLERY</a>
+  </nav>
+</header>
+
+<section class="hero fade-in">
+  <h1>ARTIST PRESS KIT</h1>
+  <p>Energetic · Retro Modern · Commercial Edge</p>
+</section>
+
+<section class="section fade-up" id="about">
+  <div class="title">ABOUT</div>
+  <div class="about-box">
+    장르적 경계를 넘나들며 팝/발라드 기반의 현대적 사운드를 구축하고 있는 아티스트. 레트로 감성 위에 깔끔한 믹싱과 상업적 완성도를 더해 트렌디한 음악을 선보인다.
+  </div>
+</section>
+
+<section class="section fade-up" id="disc">
+  <div class="title">DISCOGRAPHY</div>
+  <ul>
+    <li>2024 — Pause (EP)</li>
+    <li>2023 — Neon Drive (Single)</li>
+    <li>2022 — Retro Bloom (Album)</li>
+  </ul>
+</section>
+
+<section class="section fade-up" id="gallery">
+  <div class="title">GALLERY</div>
+  <div class="gallery">
+    <img src="images/gallery1.jpg" />
+    <img src="images/gallery2.jpg" />
+    <img src="images/gallery3.jpg" />
+  </div>
+</section>
+
+<section class="section fade-up" id="presskit">
+  <div class="title">ARTIST PRESS KIT</div>
+
+  <div class="gallery" style="grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:32px;">
+
+    <!-- 카드 : 사진 다운로드 -->
+    <div class="card fade-up">
+      <h3 style="font-size:22px;font-weight:700;">프로필 사진</h3>
+      <p style="opacity:0.8;">공식 고해상도 프로필 및 공연 사진 패키지입니다.</p>
+      <a href="files/photos.zip" download class="download-btn">
+        <span>📸 Download Photos</span>
+      </a>
+    </div>
+
+    <!-- 카드 : BIO -->
+    <div class="card fade-up">
+      <h3 style="font-size:22px;font-weight:700;">아티스트 BIO</h3>
+      <p style="opacity:0.8;">김민걸 아티스트의 공식 소개글, 경력, 음악 스타일 정리본입니다.</p>
+      <a href="files/artist_bio.pdf" download class="download-btn">
+        <span>📄 Download BIO (PDF)</span>
+      </a>
+    </div>
+
+    <!-- 카드 : 브랜드 가이드 -->
+    <div class="card fade-up">
+      <h3 style="font-size:22px;font-weight:700;">브랜드 가이드라인</h3>
+      <p style="opacity:0.8;">로고, 색상 코드, 폰트 규칙 등 브랜드 아이덴티티 자료입니다.</p>
+      <a href="files/logo.svg" download class="download-btn">
+        <span class="icon">⬇</span> Logo (SVG)
+      </a>
+      <a href="files/brand_guide.zip" download class="download-btn">
+        <span>🎨 Download Brand Guide</span>
+      </a>
+    </div>
+
+    <!-- 카드 : 테크라이더 -->
+    <div class="card fade-up">
+      <h3 style="font-size:22px;font-weight:700;">테크 라이더</h3>
+      <p style="opacity:0.8;">무대 및 공연 요청 시 필요한 기술 정보 자료.</p>
+      <a href="files/tech_rider.pdf" download class="download-btn">
+        <span>⚙️ Download Tech Rider</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 음악 플랫폼 임베드 -->
+  <div style="margin-top:70px;">
+    <div class="title">MUSIC PLAYER</div>
+
+    <div style="display:flex;flex-direction:column;gap:40px;">
+      <!-- Spotify -->
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/4YpGz5qHc82FQBB9q4CPGK?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+      <!-- SoundCloud -->
+     <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A282823187&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+     <div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/1253-12" title="추억의 관람차" target="_blank" style="color: #cccccc; text-decoration: none;">추억의 관람차</a> · <a href="https://soundcloud.com/1253-12/voorpuceqkuz" title="이문세 - 휘파람" target="_blank" style="color: #cccccc; text-decoration: none;">이문세 - 휘파람</a></div>
+
+      <!-- YouTube -->
+<iframe width="100%" height="315" src="https://www.youtube.com/embed/VITmYAGMtC4" title="YouTube music player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+  </div>
+
+  <!-- 인스타그램 링크 -->
+  <div style="margin-top:60px;text-align:center;">
+    <a href="https://www.instagram.com/geol_s_day/" target="_blank" style="font-size:20px;font-weight:600;text-decoration:none;color:#111;display:flex;align-items:center;justify-content:center;gap:10px;">
+      📷 Follow 김민걸 on Instagram
+    </a>
+  </div>
+
+</section>
+
+<footer>
+  © 2025 Artist Name. All Rights Reserved.
+</footer>
+
+</body>
+</html>
